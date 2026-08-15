@@ -135,7 +135,7 @@ const UIModule = {
  * @param {number} hour  Integer in range 0–23
  * @returns {'Good Morning'|'Good Afternoon'|'Good Evening'|'Good Night'}
  */
-function getGreeting(hour) {
+export function getGreeting(hour) {
   if (hour >= 5 && hour <= 11) return 'Good Morning';
   if (hour >= 12 && hour <= 17) return 'Good Afternoon';
   if (hour >= 18 && hour <= 21) return 'Good Evening';
@@ -148,7 +148,7 @@ function getGreeting(hour) {
  * @param {Date} date
  * @returns {string}  e.g. "09:05"
  */
-function formatTime(date) {
+export function formatTime(date) {
   const hh = String(date.getHours()).padStart(2, '0');
   const mm = String(date.getMinutes()).padStart(2, '0');
   return `${hh}:${mm}`;
@@ -161,7 +161,7 @@ function formatTime(date) {
  * @param {Date} date
  * @returns {string}  e.g. "Monday, 10 August 2026"
  */
-function formatDate(date) {
+export function formatDate(date) {
   return date.toLocaleDateString(undefined, {
     weekday: 'long',
     day: 'numeric',
@@ -225,12 +225,247 @@ const GreetingModule = {
 // ------------------------------------------------------------
 // NotificationModule — Notification API with alert banner fallback
 // ------------------------------------------------------------
-const NotificationModule = {};
+const NotificationModule = {
+  /** @type {HTMLElement|null} Reference to the currently displayed banner element */
+  _bannerEl: null,
+
+  /**
+   * Flag set to true when window.Notification is not supported.
+   * When true, only the in-page banner fallback is used.
+   * @type {boolean}
+   */
+  _fallbackOnly: false,
+
+  /**
+   * Requests browser notification permission if the Notification API is
+   * available and permission has not yet been granted or denied.
+   * Sets _fallbackOnly to true when the API is not supported.
+   */
+  init() {
+    if (typeof window.Notification === 'undefined') {
+      this._fallbackOnly = true;
+      return;
+    }
+    if (Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+  },
+
+  /**
+   * Always shows the in-page alert banner.
+   * Additionally sends a browser Notification when permission is 'granted'.
+   * @param {string} message
+   */
+  notify(message) {
+    this.showBanner(message);
+
+    if (!this._fallbackOnly && typeof window.Notification !== 'undefined' && Notification.permission === 'granted') {
+      new Notification(message);
+    }
+  },
+
+  /**
+   * Creates a dismissible <div role="alert"> banner with the given message
+   * and a dismiss button, then prepends it to #message-container.
+   * Stores a reference to the element so dismissBanner() can remove it.
+   * @param {string} msg
+   */
+  showBanner(msg) {
+    const banner = document.createElement('div');
+    banner.setAttribute('role', 'alert');
+    banner.setAttribute('aria-live', 'assertive');
+    banner.className = 'notification-banner';
+    banner.textContent = msg;
+
+    const dismissBtn = document.createElement('button');
+    dismissBtn.setAttribute('aria-label', 'Dismiss notification');
+    dismissBtn.textContent = '×';
+    dismissBtn.addEventListener('click', () => this.dismissBanner());
+
+    banner.appendChild(dismissBtn);
+
+    const container = document.getElementById('message-container');
+    if (container) {
+      container.prepend(banner);
+    } else {
+      document.body.prepend(banner);
+    }
+
+    this._bannerEl = banner;
+  },
+
+  /**
+   * Removes the current banner element from the DOM, if one exists.
+   */
+  dismissBanner() {
+    if (this._bannerEl) {
+      this._bannerEl.remove();
+      this._bannerEl = null;
+    }
+  },
+};
 
 // ------------------------------------------------------------
 // TimerModule — Pomodoro countdown timer
 // ------------------------------------------------------------
-const TimerModule = {};
+
+/**
+ * Validates a timer duration value.
+ * Returns true only if value is an integer in the closed range [1, 120].
+ * Pure function — no side effects.
+ * @param {*} value
+ * @returns {boolean}
+ */
+export function isValidTimerDuration(value) {
+  return (
+    typeof value === 'number' &&
+    Number.isInteger(value) &&
+    value >= 1 &&
+    value <= 120
+  );
+}
+
+/**
+ * Formats a seconds count as a MM:SS display string.
+ * MM is zero-padded to 2 digits; SS is zero-padded to 2 digits.
+ * Pure function — no side effects.
+ * @param {number} seconds  Non-negative integer number of seconds
+ * @returns {string}  e.g. "25:00", "01:35"
+ */
+export function formatTimerDisplay(seconds) {
+  const mm = Math.floor(seconds / 60).toString().padStart(2, '0');
+  const ss = (seconds % 60).toString().padStart(2, '0');
+  return `${mm}:${ss}`;
+}
+
+const TimerModule = {
+  /** @type {number|null} setInterval handle; null means stopped */
+  intervalId: null,
+
+  /** @type {number} Current countdown value in seconds */
+  remainingSeconds: 1500,
+
+  /** @type {number} User-configured duration in minutes (1–120) */
+  configuredMinutes: 25,
+
+  /**
+   * Updates the #timer-display element with the current formatted time.
+   */
+  renderDisplay() {
+    const display = document.getElementById('timer-display');
+    if (display) {
+      display.textContent = formatTimerDisplay(this.remainingSeconds);
+    }
+  },
+
+  /**
+   * Reads saved duration from storage, validates it, falls back to 25.
+   * Sets remainingSeconds and configuredMinutes, renders display,
+   * and attaches Start/Stop/Reset/Set listeners.
+   */
+  init() {
+    const saved = StorageModule.get('dashboard_timer_duration');
+    if (isValidTimerDuration(saved)) {
+      this.configuredMinutes = saved;
+    } else {
+      this.configuredMinutes = 25;
+    }
+    this.remainingSeconds = this.configuredMinutes * 60;
+    this.renderDisplay();
+
+    // Attach button listeners
+    const startBtn = document.getElementById('timer-start-btn');
+    const stopBtn = document.getElementById('timer-stop-btn');
+    const resetBtn = document.getElementById('timer-reset-btn');
+    const setBtn = document.getElementById('timer-duration-set-btn');
+
+    if (startBtn) startBtn.addEventListener('click', () => TimerModule.start());
+    if (stopBtn) stopBtn.addEventListener('click', () => TimerModule.stop());
+    if (resetBtn) resetBtn.addEventListener('click', () => TimerModule.reset());
+    if (setBtn) {
+      setBtn.addEventListener('click', () => {
+        const input = document.getElementById('timer-duration-input');
+        if (input) {
+          TimerModule.setDuration(Number(input.value));
+        }
+      });
+    }
+  },
+
+  /**
+   * Begins the countdown. Idempotent — does nothing if already running.
+   */
+  start() {
+    if (this.intervalId !== null) return; // already running
+    this.intervalId = setInterval(() => TimerModule.tick(), 1000);
+  },
+
+  /**
+   * Pauses the countdown by clearing the interval. Sets intervalId to null.
+   */
+  stop() {
+    if (this.intervalId !== null) {
+      clearInterval(this.intervalId);
+      this.intervalId = null;
+    }
+  },
+
+  /**
+   * Stops the countdown and restores the display to the configured duration.
+   */
+  reset() {
+    this.stop();
+    this.remainingSeconds = this.configuredMinutes * 60;
+    this.renderDisplay();
+  },
+
+  /**
+   * Decrements remainingSeconds by 1, updates the display.
+   * When remainingSeconds reaches 0, stops the timer and fires a notification.
+   */
+  tick() {
+    this.remainingSeconds -= 1;
+    this.renderDisplay();
+    if (this.remainingSeconds === 0) {
+      this.stop();
+      NotificationModule.notify('Pomodoro complete!');
+    }
+  },
+
+  /**
+   * Validates the provided minutes value (integer, 1–120).
+   * On failure: shows an inline validation message and returns without change.
+   * On success: stops the timer, updates configuredMinutes, resets, persists.
+   * @param {number} mins
+   */
+  setDuration(mins) {
+    const msgEl = document.getElementById('timer-duration-msg');
+
+    if (!isValidTimerDuration(mins)) {
+      if (msgEl) {
+        if (typeof mins !== 'number' || !Number.isInteger(mins)) {
+          msgEl.textContent = 'Please enter a whole number of minutes (1–120).';
+        } else {
+          msgEl.textContent = 'Duration must be between 1 and 120 minutes.';
+        }
+      }
+      return;
+    }
+
+    // Clear any previous validation message
+    if (msgEl) msgEl.textContent = '';
+
+    this.stop();
+    this.configuredMinutes = mins;
+    this.reset();
+
+    try {
+      StorageModule.set('dashboard_timer_duration', mins);
+    } catch (e) {
+      UIModule.showError('Could not save timer duration. Change applies for this session only.');
+    }
+  },
+};
 
 // ------------------------------------------------------------
 // TaskModule — task CRUD, inline edit, sort

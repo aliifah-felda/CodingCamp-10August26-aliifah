@@ -268,6 +268,68 @@
         "chatSessionId": "sess_45ed483d-e8e1-47b1-aba3-d104b937058b",
         "timestamp": 1786769208070
       }
+    ],
+    "7.4 Write property test for time display format (Property 2)": [
+      {
+        "executionId": "ee4768ba-0496-4c7b-a6fd-5b1d91a87191",
+        "chatSessionId": "sess_99da7524-d8c9-4c95-9c30-99d8ffec6e7e",
+        "timestamp": 1786771526518
+      }
+    ],
+    "7.5 Write unit tests for GreetingModule helpers": [
+      {
+        "executionId": "a1e0824e-f07d-4089-bac9-a81b929a61ac",
+        "chatSessionId": "sess_a3cf75e0-2da7-4346-91a6-fba501dbe5b8",
+        "timestamp": 1786771567133
+      }
+    ],
+    "8. Implement NotificationModule": [
+      {
+        "executionId": "b086d35a-81dc-43a8-8e9f-85cb5b300706",
+        "chatSessionId": "sess_766e5fc9-95ea-48d2-81aa-ff46c13300b7",
+        "timestamp": 1786771620572
+      },
+      {
+        "executionId": "b086d35a-81dc-43a8-8e9f-85cb5b300706",
+        "chatSessionId": "sess_766e5fc9-95ea-48d2-81aa-ff46c13300b7",
+        "timestamp": 1786771691849
+      }
+    ],
+    "8.1 Implement `NotificationModule.init()`, `notify(message)`, `showBanner(msg)`, `dismissBanner()`": [
+      {
+        "executionId": "b086d35a-81dc-43a8-8e9f-85cb5b300706",
+        "chatSessionId": "sess_766e5fc9-95ea-48d2-81aa-ff46c13300b7",
+        "timestamp": 1786771625960
+      },
+      {
+        "executionId": "b086d35a-81dc-43a8-8e9f-85cb5b300706",
+        "chatSessionId": "sess_766e5fc9-95ea-48d2-81aa-ff46c13300b7",
+        "timestamp": 1786771691703
+      },
+      {
+        "executionId": "8e25c77b-6223-464b-9e8e-d204e4dee882",
+        "chatSessionId": "sess_08ffda12-1183-4d82-9d6f-d0501627d28e",
+        "timestamp": 1786771704439
+      },
+      {
+        "executionId": "8e25c77b-6223-464b-9e8e-d204e4dee882",
+        "chatSessionId": "sess_08ffda12-1183-4d82-9d6f-d0501627d28e",
+        "timestamp": 1786771753684
+      }
+    ],
+    "9. Implement TimerModule": [
+      {
+        "executionId": "d25a8e0c-300e-46db-85b3-caa7a286bab7",
+        "chatSessionId": "sess_feacb09a-0f65-4ab6-9af1-0aee1be22ff4",
+        "timestamp": 1786771773081
+      }
+    ],
+    "9.1 Implement `isValidTimerDuration(value)` pure function": [
+      {
+        "executionId": "6144dcc5-0b8d-4d63-b13a-d1f2c2c921b9",
+        "chatSessionId": "sess_a1c187df-c118-401b-9717-55491a40f090",
+        "timestamp": 1786772623955
+      }
     ]
   }
 }
