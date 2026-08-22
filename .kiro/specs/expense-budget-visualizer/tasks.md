@@ -124,7 +124,7 @@ Build a self-contained, client-side SPA using Vanilla JavaScript, HTML, and CSS.
     - Use `fc.array(transactionArb)` + `invalidTransactionInputArb`; call the add-transaction logic and assert list reference/length is unchanged
     - Tag: `// Feature: expense-budget-visualizer, Property 3: invalid inputs rejected`
 
-  - [~] 8.4 Implement `handleDeleteTransaction`
+  - [-] 8.4 Implement `handleDeleteTransaction`
     - Bind to delete button `click` (event delegation on the list); filter `State.transactions` by `id`; attempt `StorageModule.saveTransactions` — on failure show toast and DO NOT remove from in-memory state; on success update state and call `renderTransactionList`, `renderTotals`, `renderChart`, `renderBudgetWarning`; update must complete within 300ms
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5_
 
@@ -134,7 +134,7 @@ Build a self-contained, client-side SPA using Vanilla JavaScript, HTML, and CSS.
     - Use `fc.array(transactionArb, { minLength: 1 })`; pick a random `id` from the array; call delete logic; assert `newList.length === oldList.length - 1` and no entry with deleted `id` remains
     - Tag: `// Feature: expense-budget-visualizer, Property 5: delete removes exactly one`
 
-  - [~] 8.6 Implement `handleSortChange`, `handleBudgetLimitChange`, and `handleThemeToggle`
+  - [-] 8.6 Implement `handleSortChange`, `handleBudgetLimitChange`, and `handleThemeToggle`
     - `handleSortChange`: update `State.sortOrder`, call `StorageModule.saveSortOrder`, re-render transaction list — _Requirements: 5.1, 5.2, 5.3, 5.5_
     - `handleBudgetLimitChange`: call `validateBudgetLimitInput`; on invalid input show inline error and return; on empty/zero clear `State.budgetLimit` and remove from storage; on valid update `State.budgetLimit`, call `StorageModule.saveBudgetLimit`, clear inline error, call `renderBudgetWarning` — _Requirements: 6.1, 6.2, 6.5, 6.6_
     - `handleThemeToggle`: toggle `State.theme`, call `StorageModule.saveTheme`, call `renderTheme`; transition within 200ms — _Requirements: 7.1, 7.2, 7.3_
