@@ -139,7 +139,7 @@ Build a self-contained, client-side SPA using Vanilla JavaScript, HTML, and CSS.
     - `handleBudgetLimitChange`: call `validateBudgetLimitInput`; on invalid input show inline error and return; on empty/zero clear `State.budgetLimit` and remove from storage; on valid update `State.budgetLimit`, call `StorageModule.saveBudgetLimit`, clear inline error, call `renderBudgetWarning` — _Requirements: 6.1, 6.2, 6.5, 6.6_
     - `handleThemeToggle`: toggle `State.theme`, call `StorageModule.saveTheme`, call `renderTheme`; transition within 200ms — _Requirements: 7.1, 7.2, 7.3_
 
-- [~] 9. Checkpoint — full feature wired end-to-end
+- [x] 9. Checkpoint — full feature wired end-to-end
   - Ensure all tests pass, ask the user if questions arise.
 
 - [~] 10. Wire everything together and validate integration

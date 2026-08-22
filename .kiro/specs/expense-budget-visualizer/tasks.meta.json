@@ -162,6 +162,13 @@
         "chatSessionId": "sess_09e85809-5b18-4290-b645-e0b8d7dbe15e",
         "timestamp": 1787373351529
       }
+    ],
+    "9. Checkpoint — full feature wired end-to-end": [
+      {
+        "executionId": "3d9b9d6b-222a-48f8-918e-db2521273e67",
+        "chatSessionId": "sess_f06f15af-ee0b-4286-b144-d96ece19a41b",
+        "timestamp": 1787374080466
+      }
     ]
   }
 }
