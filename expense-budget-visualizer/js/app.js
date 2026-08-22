@@ -642,9 +642,10 @@ function renderBudgetWarning(total, limit) {
 
 /* ---------------------------------------------------------
    renderAll() — calls all render functions with current State.
-   Requirements: 2.1, 4.1, 6.3, 7.1
+   Requirements: 2.1, 4.1, 6.3, 7.1, 7.2
    --------------------------------------------------------- */
 function renderAll() {
+  renderTheme(State.theme);
   renderTransactionList(State.transactions, State.sortOrder);
   renderTotals(State.transactions);
   renderChart(State.transactions);

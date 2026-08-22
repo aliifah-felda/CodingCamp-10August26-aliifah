@@ -91,8 +91,8 @@ Build a self-contained, client-side SPA using Vanilla JavaScript, HTML, and CSS.
     - Set up `window.onerror` / Chart.js `<script onerror>` flag so `renderChart` can detect CDN failure
     - _Requirements: 7.4, 8.3, 8.4, 10.2_
 
-- [~] 7. Implement `RenderModule` in `js/app.js`
-  - [~] 7.1 Implement all render functions
+- [x] 7. Implement `RenderModule` in `js/app.js`
+  - [x] 7.1 Implement all render functions
     - `renderTheme(theme)`: sets `document.documentElement.setAttribute('data-theme', theme)`; updates `aria-pressed` on theme-toggle button
     - `renderTransactionList(transactions, sortOrder)`: sorts via `sortTransactions`, builds `<li>` elements (name, category, IDR-formatted amount, delete button with `aria-label="Delete [name]"`), toggles empty-state message; non-numeric amount entries get an error indication
     - `renderTotals(transactions)`: updates Total_Spending display using `IDRFormatter.format(computeTotal(transactions))`
@@ -108,7 +108,7 @@ Build a self-contained, client-side SPA using Vanilla JavaScript, HTML, and CSS.
     - Tag: `// Feature: expense-budget-visualizer, Property 7: budget warning predicate`
 
 - [~] 8. Implement `EventHandlers` in `js/app.js`
-  - [~] 8.1 Implement `handleAddTransaction`
+  - [-] 8.1 Implement `handleAddTransaction`
     - Bind to form `submit` event; call `validateTransactionInput`; on failure display inline error messages adjacent to each invalid field and return; on success generate `id` via `crypto.randomUUID()` (fallback `Date.now().toString() + Math.random()`), set `createdAt: Date.now()`, push to `State.transactions`, call `StorageModule.saveTransactions` (show toast on failure), reset form fields, call `renderTransactionList`, `renderTotals`, `renderChart`, `renderBudgetWarning`
     - _Requirements: 1.2, 1.3, 1.4, 1.5, 1.6, 8.1_
 
