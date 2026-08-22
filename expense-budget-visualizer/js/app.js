@@ -414,10 +414,21 @@ const State = {
    --------------------------------------------------------- */
 // (flag is read from window.__chartJsFailed inside renderChart)
 
+/** Module-level Chart.js instance — created once, updated on subsequent renders. */
+let chartInstance = null;
+
 /* ---------------------------------------------------------
-   renderTheme(theme) — stub (task 6.1 / full impl task 7.1)
-   Sets data-theme attribute and updates aria-pressed on the
-   theme-toggle button.
+   CATEGORY_COLORS — fixed color map for pie chart slices.
+   --------------------------------------------------------- */
+const CATEGORY_COLORS = {
+  Food:      '#F97316',
+  Transport: '#3B82F6',
+  Fun:       '#A855F7',
+};
+
+/* ---------------------------------------------------------
+   renderTheme(theme) — sets data-theme on <html> and updates
+   aria state on the theme-toggle button.
    Requirements: 7.1, 7.2, 7.4
    --------------------------------------------------------- */
 function renderTheme(theme) {
@@ -434,16 +445,210 @@ function renderTheme(theme) {
 }
 
 /* ---------------------------------------------------------
-   renderAll() — stub (task 6.1 / full impl task 7.1)
-   Will call renderTransactionList, renderTotals, renderChart,
-   and renderBudgetWarning with the current State.
+   renderTransactionList(transactions, sortOrder)
+   Re-renders the <ul> of transactions sorted by sortOrder.
+   Shows/hides the empty-state message accordingly.
+   Non-numeric amount entries receive an error indication.
+   Requirements: 2.1, 2.2, 2.5, 3.1
+   --------------------------------------------------------- */
+function renderTransactionList(transactions, sortOrder) {
+  const list       = document.getElementById('transaction-list');
+  const emptyMsg   = document.getElementById('transaction-empty-message');
+
+  if (!list) return;
+
+  // Sort — sortTransactions returns a NEW array, never mutates
+  const sorted = sortTransactions(transactions, sortOrder);
+
+  if (sorted.length === 0) {
+    list.innerHTML = '';
+    if (emptyMsg) emptyMsg.hidden = false;
+    return;
+  }
+
+  if (emptyMsg) emptyMsg.hidden = true;
+
+  const fragment = document.createDocumentFragment();
+
+  sorted.forEach(t => {
+    const li = document.createElement('li');
+    li.className = 'transaction-item';
+    li.dataset.id = t.id;
+
+    const hasValidAmount = typeof t.amount === 'number' && Number.isFinite(t.amount);
+
+    // Name
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'transaction-name';
+    nameSpan.textContent = t.name;
+
+    // Category badge
+    const catBadge = document.createElement('span');
+    catBadge.className = 'transaction-category badge badge--' + t.category.toLowerCase();
+    catBadge.textContent = t.category;
+
+    // Amount (or error indicator)
+    const amountSpan = document.createElement('span');
+    if (hasValidAmount) {
+      amountSpan.className = 'transaction-amount';
+      amountSpan.textContent = IDRFormatter.format(t.amount);
+    } else {
+      amountSpan.className = 'transaction-amount transaction-amount--error';
+      amountSpan.setAttribute('role', 'alert');
+      amountSpan.textContent = 'Invalid amount';
+    }
+
+    // Delete button
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'btn btn-delete';
+    deleteBtn.type = 'button';
+    deleteBtn.setAttribute('aria-label', 'Delete ' + t.name);
+    deleteBtn.dataset.id = t.id;
+    deleteBtn.textContent = 'Delete';
+
+    li.appendChild(nameSpan);
+    li.appendChild(catBadge);
+    li.appendChild(amountSpan);
+    li.appendChild(deleteBtn);
+
+    fragment.appendChild(li);
+  });
+
+  list.innerHTML = '';
+  list.appendChild(fragment);
+}
+
+/* ---------------------------------------------------------
+   renderTotals(transactions)
+   Updates the Total_Spending display.
+   Requirements: 2.3, 2.4
+   --------------------------------------------------------- */
+function renderTotals(transactions) {
+  const totalEl = document.getElementById('total-spending');
+  if (totalEl) {
+    totalEl.textContent = IDRFormatter.format(computeTotal(transactions));
+  }
+}
+
+/* ---------------------------------------------------------
+   renderChart(transactions)
+   Creates or updates the Chart.js doughnut chart.
+   Handles CDN failure and empty-data states.
+   Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 10.2
+   --------------------------------------------------------- */
+function renderChart(transactions) {
+  const canvas       = document.getElementById('spending-chart');
+  const emptyMsg     = document.getElementById('chart-empty-message');
+  const errorMsg     = document.getElementById('chart-error-message');
+
+  // --- CDN failure ---
+  if (window.__chartJsFailed === true) {
+    if (canvas)   canvas.hidden   = true;
+    if (emptyMsg) emptyMsg.hidden = true;
+    if (errorMsg) errorMsg.hidden = false;
+    return;
+  }
+
+  // --- No transactions ---
+  if (!transactions || transactions.length === 0) {
+    if (canvas)   canvas.hidden   = true;
+    if (emptyMsg) emptyMsg.hidden = false;
+    if (errorMsg) errorMsg.hidden = true;
+    // Destroy existing chart instance so it doesn't linger
+    if (chartInstance) {
+      chartInstance.destroy();
+      chartInstance = null;
+    }
+    return;
+  }
+
+  // Ensure canvas is visible
+  if (canvas)   canvas.hidden   = false;
+  if (emptyMsg) emptyMsg.hidden = true;
+  if (errorMsg) errorMsg.hidden = true;
+
+  // Build only non-zero categories
+  const totals = buildCategoryTotals(transactions);
+  const activeCategories = ['Food', 'Transport', 'Fun'].filter(cat => totals[cat] > 0);
+  const labels = activeCategories;
+  const data   = activeCategories.map(cat => totals[cat]);
+  const colors = activeCategories.map(cat => CATEGORY_COLORS[cat]);
+
+  // Guard: Chart.js may not be available yet (still loading) or missing
+  if (typeof Chart === 'undefined') {
+    if (canvas)   canvas.hidden   = true;
+    if (emptyMsg) emptyMsg.hidden = true;
+    if (errorMsg) errorMsg.hidden = false;
+    return;
+  }
+
+  // --- Create once, update thereafter ---
+  if (!chartInstance) {
+    const ctx = canvas.getContext('2d');
+    chartInstance = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels,
+        datasets: [{
+          data,
+          backgroundColor: colors,
+          borderWidth: 2,
+        }],
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'bottom',
+          },
+          tooltip: {
+            callbacks: {
+              label(context) {
+                const value = context.parsed;
+                return ' ' + context.label + ': ' + IDRFormatter.format(value);
+              },
+            },
+          },
+        },
+      },
+    });
+  } else {
+    // Update existing instance — no destroy/recreate
+    chartInstance.data.labels                    = labels;
+    chartInstance.data.datasets[0].data          = data;
+    chartInstance.data.datasets[0].backgroundColor = colors;
+    chartInstance.update();
+  }
+}
+
+/* ---------------------------------------------------------
+   renderBudgetWarning(total, limit)
+   Shows warning banner iff limit !== null && total > limit.
+   Requirements: 6.3, 6.4
+   --------------------------------------------------------- */
+function renderBudgetWarning(total, limit) {
+  const banner = document.getElementById('budget-warning');
+  if (!banner) return;
+
+  if (limit !== null && total > limit) {
+    banner.hidden = false;
+    banner.style.display = 'block';
+  } else {
+    banner.hidden = true;
+    banner.style.display = 'none';
+  }
+}
+
+/* ---------------------------------------------------------
+   renderAll() — calls all render functions with current State.
+   Requirements: 2.1, 4.1, 6.3, 7.1
    --------------------------------------------------------- */
 function renderAll() {
-  // Fully implemented in task 7.1
-  // renderTransactionList(State.transactions, State.sortOrder);
-  // renderTotals(State.transactions);
-  // renderChart(State.transactions);
-  // renderBudgetWarning(computeTotal(State.transactions), State.budgetLimit);
+  renderTransactionList(State.transactions, State.sortOrder);
+  renderTotals(State.transactions);
+  renderChart(State.transactions);
+  renderBudgetWarning(computeTotal(State.transactions), State.budgetLimit);
 }
 
 /* ---------------------------------------------------------
