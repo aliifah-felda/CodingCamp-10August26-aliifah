@@ -142,8 +142,8 @@ Build a self-contained, client-side SPA using Vanilla JavaScript, HTML, and CSS.
 - [x] 9. Checkpoint — full feature wired end-to-end
   - Ensure all tests pass, ask the user if questions arise.
 
-- [~] 10. Wire everything together and validate integration
-  - [~] 10.1 Register all event listeners and finalise `initApp`
+- [x] 10. Wire everything together and validate integration
+  - [x] 10.1 Register all event listeners and finalise `initApp`
     - In `initApp`, attach all event listeners: form submit → `handleAddTransaction`; sort select change → `handleSortChange`; budget input change/blur → `handleBudgetLimitChange`; theme toggle click → `handleThemeToggle`; transaction list click (delegation) → `handleDeleteTransaction`
     - Ensure `initApp` is called on `DOMContentLoaded`
     - _Requirements: 1.2, 3.2, 5.1, 6.2, 7.1, 8.3_

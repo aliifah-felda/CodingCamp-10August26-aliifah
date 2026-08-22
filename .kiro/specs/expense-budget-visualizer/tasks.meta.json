@@ -169,6 +169,25 @@
         "chatSessionId": "sess_f06f15af-ee0b-4286-b144-d96ece19a41b",
         "timestamp": 1787374080466
       }
+    ],
+    "10.1 Register all event listeners and finalise `initApp`": [
+      {
+        "executionId": "974047ca-798c-4e5c-8b2f-04fbac50b9c5",
+        "chatSessionId": "sess_bcf18bf3-7d44-44d0-a08d-6d3ca842bb8c",
+        "timestamp": 1787374159907
+      },
+      {
+        "executionId": "974047ca-798c-4e5c-8b2f-04fbac50b9c5",
+        "chatSessionId": "sess_bcf18bf3-7d44-44d0-a08d-6d3ca842bb8c",
+        "timestamp": 1787374241464
+      }
+    ],
+    "10. Wire everything together and validate integration": [
+      {
+        "executionId": "974047ca-798c-4e5c-8b2f-04fbac50b9c5",
+        "chatSessionId": "sess_bcf18bf3-7d44-44d0-a08d-6d3ca842bb8c",
+        "timestamp": 1787374242095
+      }
     ]
   }
 }
