@@ -155,7 +155,7 @@ Build a self-contained, client-side SPA using Vanilla JavaScript, HTML, and CSS.
     - Add transaction → list updates, chart updates, total updates, data persisted → reload → data restored
     - _Requirements: 8.3, 10.2, 10.3_
 
-- [~] 11. Final checkpoint — all tests pass
+- [-] 11. Final checkpoint — all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
