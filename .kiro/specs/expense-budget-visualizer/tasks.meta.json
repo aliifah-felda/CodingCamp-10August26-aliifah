@@ -1,0 +1,112 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create the directory structure and `index.html`": [
+      {
+        "executionId": "b8741a5e-d28c-45d1-b6ed-b33719fd8ddf",
+        "chatSessionId": "sess_0f92e27c-e003-4c25-9818-e068428f8557",
+        "timestamp": 1787369300976
+      },
+      {
+        "executionId": "b8741a5e-d28c-45d1-b6ed-b33719fd8ddf",
+        "chatSessionId": "sess_0f92e27c-e003-4c25-9818-e068428f8557",
+        "timestamp": 1787369808997
+      }
+    ],
+    "1. Scaffold project structure and HTML shell": [
+      {
+        "executionId": "b8741a5e-d28c-45d1-b6ed-b33719fd8ddf",
+        "chatSessionId": "sess_0f92e27c-e003-4c25-9818-e068428f8557",
+        "timestamp": 1787369809148
+      }
+    ],
+    "2.1 Write CSS custom properties and responsive layout": [
+      {
+        "executionId": "ebbe5430-e9b7-4a9b-9530-40c577051c91",
+        "chatSessionId": "sess_675d3f0c-35e5-4274-93d5-b1b77c870c23",
+        "timestamp": 1787369930995
+      },
+      {
+        "executionId": "ebbe5430-e9b7-4a9b-9530-40c577051c91",
+        "chatSessionId": "sess_675d3f0c-35e5-4274-93d5-b1b77c870c23",
+        "timestamp": 1787370915662
+      }
+    ],
+    "2. Implement CSS — layout, theming, and component styles": [
+      {
+        "executionId": "ebbe5430-e9b7-4a9b-9530-40c577051c91",
+        "chatSessionId": "sess_675d3f0c-35e5-4274-93d5-b1b77c870c23",
+        "timestamp": 1787370915800
+      }
+    ],
+    "3.1 Write `StorageModule` with all load/save methods": [
+      {
+        "executionId": "c6b6908f-0b6c-44b5-8709-1175830cbf12",
+        "chatSessionId": "sess_779c510d-cc50-4edf-a875-b85e7b1b6ea7",
+        "timestamp": 1787371003516
+      },
+      {
+        "executionId": "c6b6908f-0b6c-44b5-8709-1175830cbf12",
+        "chatSessionId": "sess_779c510d-cc50-4edf-a875-b85e7b1b6ea7",
+        "timestamp": 1787371093540
+      }
+    ],
+    "3. Implement `StorageModule` in `js/app.js`": [
+      {
+        "executionId": "c6b6908f-0b6c-44b5-8709-1175830cbf12",
+        "chatSessionId": "sess_779c510d-cc50-4edf-a875-b85e7b1b6ea7",
+        "timestamp": 1787371093763
+      }
+    ],
+    "4.1 Implement `IDRFormatter`, `computeTotal`, `buildCategoryTotals`, `sortTransactions`, and `validateTransactionInput` / `validateBudgetLimitInput`": [
+      {
+        "executionId": "9cc1de53-ce41-4729-9355-43f34a5d0447",
+        "chatSessionId": "sess_d359485c-2eed-400a-9e0b-f233c483c6b4",
+        "timestamp": 1787371188762
+      },
+      {
+        "executionId": "9cc1de53-ce41-4729-9355-43f34a5d0447",
+        "chatSessionId": "sess_d359485c-2eed-400a-9e0b-f233c483c6b4",
+        "timestamp": 1787371281183
+      }
+    ],
+    "4. Implement pure logic functions in `js/app.js`": [
+      {
+        "executionId": "9cc1de53-ce41-4729-9355-43f34a5d0447",
+        "chatSessionId": "sess_d359485c-2eed-400a-9e0b-f233c483c6b4",
+        "timestamp": 1787371281315
+      }
+    ],
+    "5. Checkpoint — pure logic verified": [
+      {
+        "executionId": "38a10457-303d-4724-869c-1a5b63cb661a",
+        "chatSessionId": "sess_80e8b2ce-0123-4536-8694-33aaf4d0c9ad",
+        "timestamp": 1787371604579
+      }
+    ],
+    "6. Implement `State` singleton and initialise from storage": [
+      {
+        "executionId": "1afef45c-1759-4993-9860-35be76103da5",
+        "chatSessionId": "sess_b06ab758-02d6-4196-9c80-81d912db5e02",
+        "timestamp": 1787371662439
+      },
+      {
+        "executionId": "1afef45c-1759-4993-9860-35be76103da5",
+        "chatSessionId": "sess_b06ab758-02d6-4196-9c80-81d912db5e02",
+        "timestamp": 1787372088366
+      }
+    ],
+    "6.1 Define the `State` singleton and `initApp` boot function": [
+      {
+        "executionId": "1afef45c-1759-4993-9860-35be76103da5",
+        "chatSessionId": "sess_b06ab758-02d6-4196-9c80-81d912db5e02",
+        "timestamp": 1787371668543
+      },
+      {
+        "executionId": "1afef45c-1759-4993-9860-35be76103da5",
+        "chatSessionId": "sess_b06ab758-02d6-4196-9c80-81d912db5e02",
+        "timestamp": 1787372088201
+      }
+    ]
+  }
+}
